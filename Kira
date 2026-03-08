@@ -1,0 +1,1571 @@
+-- STEAL A FNAF (Kirascriptz)
+-- made by gl7xss_ (discord)
+-- Script showcases = 500 Robux reward!
+
+local plr = game:GetService("Players").LocalPlayer
+local RS = game:GetService("RunService")
+local UIS = game:GetService("UserInputService")
+local SS = game:GetService("SoundService")
+local PHS = game:GetService("PhysicsService")
+local TS = game:GetService("TweenService")
+local RepS = game:GetService("ReplicatedStorage")
+
+local clickSnd = 129273414525214
+local doneSnd = 139421450430380
+
+local char = plr.Character or plr.CharacterAdded:Wait()
+local hrp = char:WaitForChild("HumanoidRootPart")
+local hum = char:WaitForChild("Humanoid")
+
+plr.CharacterAdded:Connect(function(c)
+    char = c
+    hrp = c:WaitForChild("HumanoidRootPart")
+    hum = c:WaitForChild("Humanoid")
+end)
+
+local function snd(id, vol)
+    pcall(function()
+        local s = Instance.new("Sound")
+        s.SoundId = "rbxassetid://" .. tostring(id)
+        s.Volume = vol or 0.5
+        s.Parent = SS
+        s:Play()
+        game:GetService("Debris"):AddItem(s, 4)
+    end)
+end
+
+-- LOADING
+local lg = Instance.new("ScreenGui")
+lg.Name = "KLoad"
+lg.DisplayOrder = 99999
+lg.IgnoreGuiInset = true
+pcall(function() if gethui then lg.Parent = gethui() return end end)
+lg.Parent = game:GetService("CoreGui")
+
+local lbg = Instance.new("Frame")
+lbg.Size = UDim2.new(1,0,1,0)
+lbg.BackgroundColor3 = Color3.fromRGB(4,2,8)
+lbg.BorderSizePixel = 0
+lbg.Parent = lg
+
+local lIcon = Instance.new("TextLabel")
+lIcon.Size = UDim2.new(0,50,0,50)
+lIcon.Position = UDim2.new(0.5,0,0.35,0)
+lIcon.AnchorPoint = Vector2.new(0.5,0.5)
+lIcon.BackgroundColor3 = Color3.fromRGB(180,25,50)
+lIcon.Text = "K"
+lIcon.TextColor3 = Color3.new(1,1,1)
+lIcon.TextSize = 24
+lIcon.Font = Enum.Font.GothamBlack
+lIcon.Parent = lbg
+Instance.new("UICorner", lIcon).CornerRadius = UDim.new(0,10)
+
+local lTxt = Instance.new("TextLabel")
+lTxt.Size = UDim2.new(0,200,0,18)
+lTxt.Position = UDim2.new(0.5,0,0.43,0)
+lTxt.AnchorPoint = Vector2.new(0.5,0.5)
+lTxt.BackgroundTransparency = 1
+lTxt.Text = "STEAL A FNAF"
+lTxt.TextColor3 = Color3.fromRGB(180,25,50)
+lTxt.TextSize = 16
+lTxt.Font = Enum.Font.GothamBlack
+lTxt.Parent = lbg
+
+local lSub = Instance.new("TextLabel")
+lSub.Size = UDim2.new(0,150,0,12)
+lSub.Position = UDim2.new(0.5,0,0.465,0)
+lSub.AnchorPoint = Vector2.new(0.5,0.5)
+lSub.BackgroundTransparency = 1
+lSub.Text = "Kirascriptz"
+lSub.TextColor3 = Color3.fromRGB(70,70,70)
+lSub.TextSize = 9
+lSub.Font = Enum.Font.Gotham
+lSub.Parent = lbg
+
+local barBg = Instance.new("Frame")
+barBg.Size = UDim2.new(0,180,0,4)
+barBg.Position = UDim2.new(0.5,0,0.51,0)
+barBg.AnchorPoint = Vector2.new(0.5,0.5)
+barBg.BackgroundColor3 = Color3.fromRGB(20,16,30)
+barBg.BorderSizePixel = 0
+barBg.Parent = lbg
+Instance.new("UICorner", barBg).CornerRadius = UDim.new(1,0)
+
+local barF = Instance.new("Frame")
+barF.Size = UDim2.new(0,0,1,0)
+barF.BackgroundColor3 = Color3.fromRGB(180,25,50)
+barF.BorderSizePixel = 0
+barF.Parent = barBg
+Instance.new("UICorner", barF).CornerRadius = UDim.new(1,0)
+
+local pctL = Instance.new("TextLabel")
+pctL.Size = UDim2.new(0,40,0,12)
+pctL.Position = UDim2.new(0.5,0,0.545,0)
+pctL.AnchorPoint = Vector2.new(0.5,0.5)
+pctL.BackgroundTransparency = 1
+pctL.Text = "0%"
+pctL.TextColor3 = Color3.fromRGB(120,120,120)
+pctL.TextSize = 8
+pctL.Font = Enum.Font.GothamBold
+pctL.Parent = lbg
+
+for i = 1, 20 do
+    barF.Size = UDim2.new(i/20,0,1,0)
+    pctL.Text = math.floor((i/20)*100) .. "%"
+    task.wait(0.07)
+end
+
+pctL.Text = "Successfully Loaded!"
+pctL.TextColor3 = Color3.fromRGB(0,200,70)
+pctL.Size = UDim2.new(0,120,0,12)
+snd(doneSnd, 0.5)
+task.wait(1)
+
+for i = 0, 10 do
+    local t = i/10
+    lbg.BackgroundTransparency = t
+    lTxt.TextTransparency = t
+    lSub.TextTransparency = t
+    lIcon.TextTransparency = t
+    lIcon.BackgroundTransparency = t
+    barBg.BackgroundTransparency = t
+    barF.BackgroundTransparency = t
+    pctL.TextTransparency = t
+    task.wait(0.02)
+end
+lg:Destroy()
+
+-- ANTI CHEAT (auto, silent)
+pcall(function()
+    local mt = getrawmetatable(game)
+    local oldNc = mt.__namecall
+    setreadonly(mt, false)
+    mt.__namecall = newcclosure(function(self, ...)
+        local m = getnamecallmethod()
+        if m == "FireServer" or m == "InvokeServer" then
+            local n = self.Name:lower()
+            for _, w in ipairs({"kick","ban","cheat","detect","exploit","anti","hack","tamper","verify","validate","flag","report","punish","violation","security","monitor","suspect","teleportback","tpback","noclip","collision","phase","speed","fly","wall","death","die","kill"}) do
+                if n:find(w) then return nil end
+            end
+        end
+        if m == "Kick" then return nil end
+        return oldNc(self, ...)
+    end)
+    setreadonly(mt, true)
+end)
+
+pcall(function()
+    local vu = game:GetService("VirtualUser")
+    plr.Idled:Connect(function() vu:CaptureController() vu:ClickButton2(Vector2.new()) end)
+end)
+
+-- FIND BASE
+local function findMyBase()
+    local bases = workspace:FindFirstChild("Bases")
+    if not bases then return nil end
+    local f = bases:FindFirstChild(plr.Name)
+    if f then return f end
+    f = bases:FindFirstChild(plr.DisplayName)
+    if f then return f end
+    for _, c in pairs(bases:GetChildren()) do
+        if c.Name:lower() == plr.Name:lower() then return c end
+    end
+    for _, c in pairs(bases:GetChildren()) do
+        local ok = false
+        pcall(function()
+            local ow = c:FindFirstChild("Owner")
+            if ow then
+                if ow:IsA("ObjectValue") and ow.Value == plr then ok = true end
+                if ow:IsA("StringValue") and (ow.Value == plr.Name or ow.Value == tostring(plr.UserId)) then ok = true end
+            end
+            local uid = c:GetAttribute("UserId") or c:GetAttribute("OwnerId") or c:GetAttribute("Owner")
+            if uid and (uid == plr.UserId or uid == plr.Name) then ok = true end
+        end)
+        if ok then return c end
+    end
+    for _, c in pairs(bases:GetChildren()) do
+        if #plr.Name >= 4 and c.Name:lower():find(plr.Name:lower():sub(1, math.min(5, #plr.Name))) then return c end
+    end
+    return nil
+end
+
+-- GUI
+local gui = Instance.new("ScreenGui")
+gui.Name = "KGui"
+gui.ResetOnSpawn = false
+gui.DisplayOrder = 10000
+pcall(function() if syn then syn.protect_gui(gui) end end)
+pcall(function() if gethui then gui.Parent = gethui() return end end)
+gui.Parent = game:GetService("CoreGui")
+
+-- PANEL
+local panel = Instance.new("Frame")
+panel.Size = UDim2.new(0,220,0,290)
+panel.Position = UDim2.new(0.5,-110,0.5,-145)
+panel.BackgroundColor3 = Color3.fromRGB(10,8,16)
+panel.BorderSizePixel = 0
+panel.Visible = false
+panel.Parent = gui
+Instance.new("UICorner", panel).CornerRadius = UDim.new(0,6)
+
+local pStroke = Instance.new("UIStroke")
+pStroke.Thickness = 1.5
+pStroke.Color = Color3.fromRGB(180,25,50)
+pStroke.Parent = panel
+
+task.spawn(function()
+    local h = 0
+    while task.wait(0.03) do
+        h = (h + 0.004) % 1
+        pStroke.Color = Color3.fromHSV(h, 0.8, 0.85)
+    end
+end)
+
+-- TITLE
+local tBar = Instance.new("Frame")
+tBar.Size = UDim2.new(1,0,0,26)
+tBar.BackgroundColor3 = Color3.fromRGB(16,12,24)
+tBar.BorderSizePixel = 0
+tBar.Parent = panel
+Instance.new("UICorner", tBar).CornerRadius = UDim.new(0,6)
+
+local tLbl = Instance.new("TextLabel")
+tLbl.Size = UDim2.new(1,-8,1,0)
+tLbl.Position = UDim2.new(0,4,0,0)
+tLbl.BackgroundTransparency = 1
+tLbl.Text = "STEAL A FNAF"
+tLbl.TextColor3 = Color3.fromRGB(180,25,50)
+tLbl.TextSize = 9
+tLbl.Font = Enum.Font.GothamBlack
+tLbl.TextXAlignment = Enum.TextXAlignment.Left
+tLbl.Parent = tBar
+
+local cLbl = Instance.new("TextLabel")
+cLbl.Size = UDim2.new(0,60,1,0)
+cLbl.Position = UDim2.new(1,-64,0,0)
+cLbl.BackgroundTransparency = 1
+cLbl.Text = "Kirascriptz"
+cLbl.TextColor3 = Color3.fromRGB(60,60,60)
+cLbl.TextSize = 7
+cLbl.Font = Enum.Font.Gotham
+cLbl.TextXAlignment = Enum.TextXAlignment.Right
+cLbl.Parent = tBar
+
+-- DRAG TITLE
+do
+    local dr = false
+    local ds, sp
+    tBar.InputBegan:Connect(function(i)
+        if i.UserInputType == Enum.UserInputType.Touch or i.UserInputType == Enum.UserInputType.MouseButton1 then
+            dr = true; ds = i.Position; sp = panel.Position
+        end
+    end)
+    UIS.InputChanged:Connect(function(i)
+        if dr and (i.UserInputType == Enum.UserInputType.Touch or i.UserInputType == Enum.UserInputType.MouseMovement) then
+            local d = i.Position - ds
+            panel.Position = UDim2.new(sp.X.Scale, sp.X.Offset + d.X, sp.Y.Scale, sp.Y.Offset + d.Y)
+        end
+    end)
+    UIS.InputEnded:Connect(function(i)
+        if i.UserInputType == Enum.UserInputType.Touch or i.UserInputType == Enum.UserInputType.MouseButton1 then dr = false end
+    end)
+end
+
+-- TOGGLE
+local tog = Instance.new("TextButton")
+tog.Size = UDim2.new(0,38,0,38)
+tog.Position = UDim2.new(1,-48,0.5,-19)
+tog.BackgroundColor3 = Color3.fromRGB(180,25,50)
+tog.Text = "K"
+tog.TextColor3 = Color3.new(1,1,1)
+tog.TextSize = 15
+tog.Font = Enum.Font.GothamBlack
+tog.AutoButtonColor = false
+tog.Parent = gui
+Instance.new("UICorner", tog).CornerRadius = UDim.new(0,8)
+
+local tgS = Instance.new("UIStroke")
+tgS.Thickness = 2
+tgS.Parent = tog
+
+task.spawn(function()
+    local h = 0
+    while task.wait(0.02) do
+        h = (h + 0.007) % 1
+        tgS.Color = Color3.fromHSV(h, 1, 1)
+    end
+end)
+
+do
+    local moved = false
+    local ds, sp
+    tog.InputBegan:Connect(function(i)
+        if i.UserInputType == Enum.UserInputType.Touch or i.UserInputType == Enum.UserInputType.MouseButton1 then
+            moved = false; ds = i.Position; sp = tog.Position
+            local mc, ec
+            mc = UIS.InputChanged:Connect(function(inp)
+                if inp.UserInputType == Enum.UserInputType.Touch or inp.UserInputType == Enum.UserInputType.MouseMovement then
+                    local d = inp.Position - ds
+                    if d.Magnitude > 8 then
+                        moved = true
+                        tog.Position = UDim2.new(sp.X.Scale, sp.X.Offset + d.X, sp.Y.Scale, sp.Y.Offset + d.Y)
+                    end
+                end
+            end)
+            ec = UIS.InputEnded:Connect(function(inp)
+                if inp == i then
+                    mc:Disconnect(); ec:Disconnect()
+                    if not moved then
+                        snd(clickSnd, 0.5)
+                        panel.Visible = not panel.Visible
+                    end
+                end
+            end)
+        end
+    end)
+end
+
+-- TABS
+local tabN = {"Steal","ESP","Buy","Misc","Lock","Credit","Report","Set"}
+local tabB = {}
+local pgs = {}
+
+local tBr = Instance.new("Frame")
+tBr.Size = UDim2.new(1,-6,0,0)
+tBr.Position = UDim2.new(0,3,0,28)
+tBr.BackgroundTransparency = 1
+tBr.AutomaticSize = Enum.AutomaticSize.Y
+tBr.Parent = panel
+
+local tGr = Instance.new("UIGridLayout")
+tGr.CellSize = UDim2.new(0,50,0,16)
+tGr.CellPadding = UDim2.new(0,2,0,2)
+tGr.Parent = tBr
+
+for i, nm in ipairs(tabN) do
+    local tb = Instance.new("TextButton")
+    tb.BackgroundColor3 = i == 1 and Color3.fromRGB(180,25,50) or Color3.fromRGB(20,16,30)
+    tb.Text = nm
+    tb.TextColor3 = i == 1 and Color3.new(1,1,1) or Color3.fromRGB(90,90,90)
+    tb.TextSize = 7
+    tb.Font = Enum.Font.GothamBold
+    tb.AutoButtonColor = false
+    tb.Parent = tBr
+    Instance.new("UICorner", tb).CornerRadius = UDim.new(0,3)
+    tabB[i] = tb
+
+    local pg = Instance.new("ScrollingFrame")
+    pg.Size = UDim2.new(1,-6,1,-70)
+    pg.Position = UDim2.new(0,3,0,66)
+    pg.BackgroundTransparency = 1
+    pg.BorderSizePixel = 0
+    pg.ScrollBarThickness = 2
+    pg.ScrollBarImageColor3 = Color3.fromRGB(180,25,50)
+    pg.CanvasSize = UDim2.new(0,0,0,0)
+    pg.AutomaticCanvasSize = Enum.AutomaticSize.Y
+    pg.Visible = i == 1
+    pg.Parent = panel
+    pgs[i] = pg
+
+    Instance.new("UIListLayout", pg).Padding = UDim.new(0,3)
+
+    tb.MouseButton1Click:Connect(function()
+        snd(clickSnd, 0.5)
+        for j = 1, #tabN do
+            tabB[j].BackgroundColor3 = Color3.fromRGB(20,16,30)
+            tabB[j].TextColor3 = Color3.fromRGB(90,90,90)
+            pgs[j].Visible = false
+        end
+        tb.BackgroundColor3 = Color3.fromRGB(180,25,50)
+        tb.TextColor3 = Color3.new(1,1,1)
+        pg.Visible = true
+    end)
+end
+
+-- HELPERS
+local function btn(p, t)
+    local b = Instance.new("TextButton")
+    b.Size = UDim2.new(1,0,0,24)
+    b.BackgroundColor3 = Color3.fromRGB(20,16,30)
+    b.Text = t
+    b.TextColor3 = Color3.fromRGB(170,170,170)
+    b.TextSize = 8
+    b.Font = Enum.Font.GothamBold
+    b.AutoButtonColor = false
+    b.Parent = p
+    Instance.new("UICorner", b).CornerRadius = UDim.new(0,4)
+    Instance.new("UIStroke", b).Color = Color3.fromRGB(35,30,50)
+    return b
+end
+
+local function lbl(p, t)
+    local l = Instance.new("TextLabel")
+    l.Size = UDim2.new(1,0,0,12)
+    l.BackgroundTransparency = 1
+    l.Text = t
+    l.TextColor3 = Color3.fromRGB(70,70,70)
+    l.TextSize = 7
+    l.Font = Enum.Font.Gotham
+    l.Parent = p
+    return l
+end
+
+-----------------------------------------
+-- P1: STEAL
+-----------------------------------------
+local stealOn = false
+local stealSpd = 2
+
+lbl(pgs[1], "Instant Steal")
+
+local stTog = btn(pgs[1], "Steal: OFF")
+stTog.MouseButton1Click:Connect(function()
+    snd(clickSnd, 0.5)
+    stealOn = not stealOn
+    stTog.Text = stealOn and "Steal: ON" or "Steal: OFF"
+    stTog.BackgroundColor3 = stealOn and Color3.fromRGB(0,120,50) or Color3.fromRGB(20,16,30)
+end)
+
+lbl(pgs[1], "Speed (studs/step)")
+
+local spF = Instance.new("Frame")
+spF.Size = UDim2.new(1,0,0,24)
+spF.BackgroundTransparency = 1
+spF.Parent = pgs[1]
+
+local spD = Instance.new("TextButton")
+spD.Size = UDim2.new(0,32,1,0)
+spD.BackgroundColor3 = Color3.fromRGB(20,16,30)
+spD.Text = "-"
+spD.TextColor3 = Color3.fromRGB(180,25,50)
+spD.TextSize = 13
+spD.Font = Enum.Font.GothamBlack
+spD.Parent = spF
+Instance.new("UICorner", spD).CornerRadius = UDim.new(0,4)
+
+local spL = Instance.new("TextLabel")
+spL.Size = UDim2.new(1,-72,1,0)
+spL.Position = UDim2.new(0,36,0,0)
+spL.BackgroundTransparency = 1
+spL.Text = "2"
+spL.TextColor3 = Color3.new(1,1,1)
+spL.TextSize = 12
+spL.Font = Enum.Font.GothamBlack
+spL.Parent = spF
+
+local spU = Instance.new("TextButton")
+spU.Size = UDim2.new(0,32,1,0)
+spU.Position = UDim2.new(1,-32,0,0)
+spU.BackgroundColor3 = Color3.fromRGB(20,16,30)
+spU.Text = "+"
+spU.TextColor3 = Color3.fromRGB(0,160,80)
+spU.TextSize = 13
+spU.Font = Enum.Font.GothamBlack
+spU.Parent = spF
+Instance.new("UICorner", spU).CornerRadius = UDim.new(0,4)
+
+spD.MouseButton1Click:Connect(function()
+    snd(clickSnd, 0.5)
+    stealSpd = math.max(1, stealSpd - 1)
+    spL.Text = tostring(stealSpd)
+end)
+
+spU.MouseButton1Click:Connect(function()
+    snd(clickSnd, 0.5)
+    stealSpd = math.min(10, stealSpd + 1)
+    spL.Text = tostring(stealSpd)
+end)
+
+-----------------------------------------
+-- P2: ESP
+-----------------------------------------
+local espOn = false
+local boxOn = false
+local tracOn = false
+local chamOn = false
+local fnafOn = false
+local colIdx = 1
+local cols = {
+    Color3.fromRGB(255,50,50),
+    Color3.fromRGB(50,255,50),
+    Color3.fromRGB(50,100,255),
+    Color3.fromRGB(180,50,255),
+    Color3.fromRGB(255,255,50),
+    Color3.fromRGB(50,255,255)
+}
+local colNm = {"Red","Green","Blue","Purple","Yellow","Cyan"}
+local espF = Instance.new("Folder")
+espF.Name = "KEsp"
+espF.Parent = gui
+
+local function clrEsp()
+    for _, v in pairs(espF:GetChildren()) do v:Destroy() end
+end
+
+local function doEsp()
+    clrEsp()
+    if not espOn then return end
+    for _, p in pairs(game:GetService("Players"):GetPlayers()) do
+        if p ~= plr and p.Character then
+            local c = p.Character
+            local ph = c:FindFirstChild("HumanoidRootPart")
+            if ph then
+                if chamOn then
+                    local h = Instance.new("Highlight")
+                    h.Adornee = c
+                    h.FillColor = cols[colIdx]
+                    h.FillTransparency = 0.5
+                    h.OutlineColor = cols[colIdx]
+                    h.Parent = espF
+                end
+                if boxOn then
+                    local s = Instance.new("SelectionBox")
+                    s.Adornee = c
+                    s.Color3 = cols[colIdx]
+                    s.LineThickness = 0.03
+                    s.Parent = espF
+                end
+                local bb = Instance.new("BillboardGui")
+                bb.Adornee = ph
+                bb.Size = UDim2.new(0,80,0,20)
+                bb.StudsOffset = Vector3.new(0,3,0)
+                bb.AlwaysOnTop = true
+                bb.Parent = espF
+                local nl = Instance.new("TextLabel")
+                nl.Size = UDim2.new(1,0,1,0)
+                nl.BackgroundTransparency = 1
+                nl.Text = p.DisplayName
+                nl.TextColor3 = cols[colIdx]
+                nl.TextSize = 10
+                nl.Font = Enum.Font.GothamBold
+                nl.Parent = bb
+                task.spawn(function()
+                    while bb and bb.Parent and task.wait(0.5) do
+                        pcall(function()
+                            local d = math.floor((hrp.Position - ph.Position).Magnitude)
+                            nl.Text = p.DisplayName .. " [" .. d .. "m]"
+                        end)
+                    end
+                end)
+                if tracOn then
+                    task.spawn(function()
+                        local ok, tl = pcall(function() return Drawing.new("Line") end)
+                        if ok and tl then
+                            tl.Color = cols[colIdx]
+                            tl.Thickness = 1.5
+                            tl.Visible = true
+                            local cam = workspace.CurrentCamera
+                            while espOn and p.Character and task.wait(0.03) do
+                                pcall(function()
+                                    local pos, vis = cam:WorldToViewportPoint(ph.Position)
+                                    if vis then
+                                        tl.From = Vector2.new(cam.ViewportSize.X/2, cam.ViewportSize.Y)
+                                        tl.To = Vector2.new(pos.X, pos.Y)
+                                        tl.Visible = true
+                                    else tl.Visible = false end
+                                end)
+                            end
+                            tl:Remove()
+                        end
+                    end)
+                end
+            end
+        end
+    end
+end
+
+lbl(pgs[2], "Player ESP")
+
+local eTog = btn(pgs[2], "Player ESP: OFF")
+eTog.MouseButton1Click:Connect(function()
+    snd(clickSnd, 0.5)
+    espOn = not espOn
+    eTog.Text = espOn and "Player ESP: ON" or "Player ESP: OFF"
+    eTog.BackgroundColor3 = espOn and Color3.fromRGB(0,120,50) or Color3.fromRGB(20,16,30)
+    doEsp()
+end)
+
+local cBtn = btn(pgs[2], "Color: Red")
+cBtn.MouseButton1Click:Connect(function()
+    snd(clickSnd, 0.5)
+    colIdx = (colIdx % #cols) + 1
+    cBtn.Text = "Color: " .. colNm[colIdx]
+    cBtn.TextColor3 = cols[colIdx]
+    if espOn then doEsp() end
+end)
+
+local bTog = btn(pgs[2], "Box ESP: OFF")
+bTog.MouseButton1Click:Connect(function()
+    snd(clickSnd, 0.5)
+    boxOn = not boxOn
+    bTog.Text = boxOn and "Box ESP: ON" or "Box ESP: OFF"
+    bTog.BackgroundColor3 = boxOn and Color3.fromRGB(0,120,50) or Color3.fromRGB(20,16,30)
+    if espOn then doEsp() end
+end)
+
+local trTog = btn(pgs[2], "Tracers: OFF")
+trTog.MouseButton1Click:Connect(function()
+    snd(clickSnd, 0.5)
+    tracOn = not tracOn
+    trTog.Text = tracOn and "Tracers: ON" or "Tracers: OFF"
+    trTog.BackgroundColor3 = tracOn and Color3.fromRGB(0,120,50) or Color3.fromRGB(20,16,30)
+    if espOn then doEsp() end
+end)
+
+local chTog = btn(pgs[2], "Chams: OFF")
+chTog.MouseButton1Click:Connect(function()
+    snd(clickSnd, 0.5)
+    chamOn = not chamOn
+    chTog.Text = chamOn and "Chams: ON" or "Chams: OFF"
+    chTog.BackgroundColor3 = chamOn and Color3.fromRGB(0,120,50) or Color3.fromRGB(20,16,30)
+    if espOn then doEsp() end
+end)
+
+lbl(pgs[2], "Best FNAF (highest M/S)")
+
+local fnafHL, fnafBB = nil, nil
+local fnafInfo = lbl(pgs[2], "Scans all bases + ReplicatedStorage")
+
+local mKeys = {"MoneyPerSecond","MPS","mps","Income","income","Earnings","earnings","CashPerSecond","DPS","dps","Revenue","revenue","Profit","profit","MoneyPerSec","CoinPerSecond","CPS","cps","EarningsPerSecond","EPS","eps","PricePerSecond","PassiveIncome","passive","Value","value","Price","price","Money","money","MoneySec","Rarity","rarity"}
+
+local rareScore = {common=1,uncommon=2,rare=3,epic=4,legendary=5,mythic=6,mythical=6,godly=7,secret=8,limited=9,impossible=10}
+local rareNames = {golden=7,shadow=8,nightmare=6,phantom=6,withered=5,funtime=5,twisted=6,glamrock=4,spring=5,fredbear=7,endo=2,classic=3,toy=4,rockstar=4,lefty=5,puppet=5,marionette=5,springtrap=7,burntrap=8,blob=6,animatronic=3}
+
+local function scanFnaf()
+    if fnafHL then fnafHL:Destroy() fnafHL = nil end
+    if fnafBB then fnafBB:Destroy() fnafBB = nil end
+
+    local best, bestScore, bestName, bestMps = nil, 0, "", 0
+
+    local function scoreItem(item)
+        local mps = 0
+        local rScore = 0
+        for _, k in ipairs(mKeys) do
+            pcall(function()
+                local v = item:GetAttribute(k)
+                if v and type(v) == "number" and v > mps then mps = v end
+            end)
+        end
+        pcall(function()
+            for _, ch in pairs(item:GetChildren()) do
+                if (ch:IsA("NumberValue") or ch:IsA("IntValue")) and ch.Value > 0 then
+                    local cn = ch.Name:lower()
+                    for _, k in ipairs(mKeys) do
+                        if cn:find(k:lower()) then
+                            if ch.Value > mps then mps = ch.Value end
+                        end
+                    end
+                    if mps == 0 and ch.Value > 0 then mps = ch.Value end
+                end
+                if ch:IsA("StringValue") then
+                    local r = rareScore[ch.Value:lower()]
+                    if r and r > rScore then rScore = r end
+                end
+            end
+        end)
+        pcall(function()
+            local r = item:GetAttribute("Rarity") or item:GetAttribute("rarity") or item:GetAttribute("Tier") or item:GetAttribute("tier")
+            if r and type(r) == "string" then
+                local rs = rareScore[r:lower()]
+                if rs and rs > rScore then rScore = rs end
+            end
+            if r and type(r) == "number" and r > rScore then rScore = r end
+        end)
+        local nm = item.Name:lower()
+        for word, sc in pairs(rareNames) do
+            if nm:find(word) and sc > rScore then rScore = sc end
+        end
+        return mps + (rScore * 100), mps
+    end
+
+    pcall(function()
+        local folder = RepS:FindFirstChild("FNaFs")
+        if folder then
+            for _, item in pairs(folder:GetChildren()) do
+                local sc, mp = scoreItem(item)
+                if sc > bestScore then
+                    bestScore = sc; best = item; bestName = item.Name; bestMps = mp
+                end
+                for _, desc in pairs(item:GetDescendants()) do
+                    if desc:IsA("Model") then
+                        local sc2, mp2 = scoreItem(desc)
+                        if sc2 > bestScore then
+                            bestScore = sc2; best = desc; bestName = desc.Name; bestMps = mp2
+                        end
+                    end
+                end
+            end
+        end
+    end)
+
+    pcall(function()
+        local bases = workspace:FindFirstChild("Bases")
+        if bases then
+            for _, base in pairs(bases:GetChildren()) do
+                if base.Name ~= plr.Name and base.Name ~= plr.DisplayName then
+                    pcall(function()
+                        local slots = base:FindFirstChild("Scriptables") and base.Scriptables:FindFirstChild("Slots")
+                        if slots then
+                            for i = 1, 13 do
+                                local slot = slots:FindFirstChild("Slot" .. i)
+                                if slot then
+                                    local fnafPos = slot:FindFirstChild("FNaFPosition")
+                                    if fnafPos then
+                                        for _, desc in pairs(fnafPos:GetDescendants()) do
+                                            local sc, mp = scoreItem(desc)
+                                            if sc > bestScore then
+                                                bestScore = sc; best = desc
+                                                bestName = desc.Name .. " (" .. base.Name .. " S" .. i .. ")"
+                                                bestMps = mp
+                                            end
+                                        end
+                                    end
+                                    for _, desc in pairs(slot:GetDescendants()) do
+                                        if desc:IsA("Model") then
+                                            local sc, mp = scoreItem(desc)
+                                            if sc > bestScore then
+                                                bestScore = sc; best = desc
+                                                bestName = desc.Name .. " (" .. base.Name .. " S" .. i .. ")"
+                                                bestMps = mp
+                                            end
+                                        end
+                                    end
+                                end
+                            end
+                        end
+                    end)
+                end
+            end
+        end
+    end)
+
+    if best then
+        local target = best:IsA("BasePart") and best or best:FindFirstChildWhichIsA("BasePart", true)
+        if target then
+            fnafHL = Instance.new("Highlight")
+            fnafHL.Adornee = best:IsA("Model") and best or target
+            fnafHL.FillColor = Color3.fromRGB(255,200,0)
+            fnafHL.FillTransparency = 0.3
+            fnafHL.OutlineColor = Color3.fromRGB(255,255,0)
+            fnafHL.Parent = espF
+
+            fnafBB = Instance.new("BillboardGui")
+            fnafBB.Adornee = target
+            fnafBB.Size = UDim2.new(0,110,0,26)
+            fnafBB.StudsOffset = Vector3.new(0,4,0)
+            fnafBB.AlwaysOnTop = true
+            fnafBB.Parent = espF
+
+            local fl = Instance.new("TextLabel")
+            fl.Size = UDim2.new(1,0,1,0)
+            fl.BackgroundTransparency = 1
+            fl.Text = bestName .. "\n$" .. bestMps .. "/s"
+            fl.TextColor3 = Color3.fromRGB(255,220,0)
+            fl.TextSize = 9
+            fl.Font = Enum.Font.GothamBold
+            fl.Parent = fnafBB
+
+            task.spawn(function()
+                while fnafBB and fnafBB.Parent and task.wait(0.5) do
+                    pcall(function()
+                        local d = math.floor((hrp.Position - target.Position).Magnitude)
+                        fl.Text = bestName .. "\n$" .. bestMps .. "/s [" .. d .. "m]"
+                    end)
+                end
+            end)
+
+            fnafInfo.Text = "Best: " .. bestName .. " ($" .. bestMps .. "/s)"
+        else
+            fnafInfo.Text = "Found but no part: " .. bestName
+        end
+    else
+        fnafInfo.Text = "No FNaFs found"
+    end
+end
+
+local fTog = btn(pgs[2], "FNAF ESP: OFF")
+fTog.MouseButton1Click:Connect(function()
+    snd(clickSnd, 0.5)
+    fnafOn = not fnafOn
+    fTog.Text = fnafOn and "FNAF ESP: ON" or "FNAF ESP: OFF"
+    fTog.BackgroundColor3 = fnafOn and Color3.fromRGB(0,120,50) or Color3.fromRGB(20,16,30)
+    if fnafOn then scanFnaf() else
+        if fnafHL then fnafHL:Destroy() fnafHL = nil end
+        if fnafBB then fnafBB:Destroy() fnafBB = nil end
+        fnafInfo.Text = "Scans all bases + ReplicatedStorage"
+    end
+end)
+
+local rsBtn = btn(pgs[2], "Rescan")
+rsBtn.MouseButton1Click:Connect(function()
+    snd(clickSnd, 0.5)
+    if fnafOn then scanFnaf() end
+end)
+
+local tpFnaf = btn(pgs[2], "TP to Best FNAF")
+tpFnaf.MouseButton1Click:Connect(function()
+    snd(clickSnd, 0.5)
+    if fnafBB and fnafBB.Adornee then
+        pcall(function()
+            hrp.CFrame = fnafBB.Adornee.CFrame * CFrame.new(0,3,0)
+        end)
+        tpFnaf.Text = "Teleported!"
+        tpFnaf.BackgroundColor3 = Color3.fromRGB(0,120,50)
+        task.delay(1, function()
+            tpFnaf.Text = "TP to Best FNAF"
+            tpFnaf.BackgroundColor3 = Color3.fromRGB(20,16,30)
+        end)
+    end
+end)
+
+-----------------------------------------
+-- P3: BUY
+-----------------------------------------
+lbl(pgs[3], "Buy Items")
+
+local function fireBuy(nm)
+    pcall(function()
+        local shop = plr.PlayerGui:FindFirstChild("CoinShop")
+        if not shop then return end
+        local main = shop:FindFirstChild("Main")
+        if not main then return end
+        main.Visible = true
+        local fr = main:FindFirstChild("Frame")
+        if not fr then return end
+        local scr = fr:FindFirstChild("ScrollingFrame")
+        if not scr then return end
+        local item = scr:FindFirstChild(nm)
+        if not item then return end
+        for _, d in pairs(item:GetDescendants()) do
+            pcall(function()
+                if d:IsA("TextButton") or d:IsA("ImageButton") then
+                    for _, cn in pairs(getconnections(d.MouseButton1Click)) do cn:Fire() end
+                    for _, cn in pairs(getconnections(d.Activated)) do cn:Fire() end
+                end
+            end)
+        end
+        pcall(function()
+            if item:IsA("TextButton") or item:IsA("ImageButton") then
+                for _, cn in pairs(getconnections(item.MouseButton1Click)) do cn:Fire() end
+                for _, cn in pairs(getconnections(item.Activated)) do cn:Fire() end
+            end
+        end)
+        task.wait(0.2)
+        pcall(function() main.Visible = false end)
+    end)
+end
+
+local shopItems = {
+    {"Invisibility Cloak", "InvisibilityCloak"},
+    {"SpringLock Suit", "SpringLockSuit"},
+    {"Coil Combo", "Coil Combo"},
+    {"Dark Matter Hand", "Dark Matter Hand"},
+    {"Diamond Hand", "Diamond Hand"},
+    {"Door", "Door"},
+    {"Emerald Hand", "Emerald Hand"},
+    {"Flame Hand", "Flame Hand"},
+    {"Forth Floor", "Forth Wall"},
+    {"Galaxy Hand", "Galaxy Hand"},
+    {"Glitched Hand", "Glitched Hand"},
+    {"Gold Hand", "Gold Hand"},
+    {"Gravity Coil", "Gravity Coil"},
+    {"Molten Hand", "Molten Hand"},
+    {"Nuclear Hand", "Nuclear Hand"},
+    {"Ruby Hand", "Ruby Hand"},
+    {"Trap", "Trap"}
+}
+
+for _, item in ipairs(shopItems) do
+    local b = btn(pgs[3], "Buy " .. item[1])
+    b.MouseButton1Click:Connect(function()
+        snd(clickSnd, 0.5)
+        fireBuy(item[2])
+        b.Text = "Bought!"
+        b.BackgroundColor3 = Color3.fromRGB(0,120,50)
+        task.delay(1, function() b.Text = "Buy " .. item[1]; b.BackgroundColor3 = Color3.fromRGB(20,16,30) end)
+    end)
+end
+
+lbl(pgs[3], "Auto Buy")
+
+local autoBuys = {}
+
+for _, item in ipairs(shopItems) do
+    local on = false
+    local ab = btn(pgs[3], "Auto " .. item[1] .. ": OFF")
+    ab.MouseButton1Click:Connect(function()
+        snd(clickSnd, 0.5)
+        on = not on
+        ab.Text = on and ("Auto " .. item[1] .. ": ON") or ("Auto " .. item[1] .. ": OFF")
+        ab.BackgroundColor3 = on and Color3.fromRGB(0,120,50) or Color3.fromRGB(20,16,30)
+    end)
+    table.insert(autoBuys, {name=item[2], isOn=function() return on end})
+end
+
+task.spawn(function()
+    while task.wait(2) do
+        for _, ab in pairs(autoBuys) do
+            if ab.isOn() then fireBuy(ab.name) end
+        end
+    end
+end)
+
+-----------------------------------------
+-- P4: MISC
+-----------------------------------------
+local spdOn = false
+local wSpd = 16
+local ncOn = false
+local jmpOn = false
+local grabOn = false
+local ncConn = nil
+local grabOr = {}
+
+lbl(pgs[4], "Movement")
+
+local wTog = btn(pgs[4], "WalkSpeed: OFF [16]")
+local wF = Instance.new("Frame")
+wF.Size = UDim2.new(1,0,0,24)
+wF.BackgroundTransparency = 1
+wF.Visible = false
+wF.Parent = pgs[4]
+
+local wD = Instance.new("TextButton")
+wD.Size = UDim2.new(0,32,1,0)
+wD.BackgroundColor3 = Color3.fromRGB(20,16,30)
+wD.Text = "-"; wD.TextColor3 = Color3.fromRGB(180,25,50)
+wD.TextSize = 13; wD.Font = Enum.Font.GothamBlack; wD.Parent = wF
+Instance.new("UICorner", wD).CornerRadius = UDim.new(0,4)
+
+local wL = Instance.new("TextLabel")
+wL.Size = UDim2.new(1,-72,1,0); wL.Position = UDim2.new(0,36,0,0)
+wL.BackgroundTransparency = 1; wL.Text = "16"
+wL.TextColor3 = Color3.new(1,1,1); wL.TextSize = 12
+wL.Font = Enum.Font.GothamBlack; wL.Parent = wF
+
+local wU = Instance.new("TextButton")
+wU.Size = UDim2.new(0,32,1,0); wU.Position = UDim2.new(1,-32,0,0)
+wU.BackgroundColor3 = Color3.fromRGB(20,16,30)
+wU.Text = "+"; wU.TextColor3 = Color3.fromRGB(0,160,80)
+wU.TextSize = 13; wU.Font = Enum.Font.GothamBlack; wU.Parent = wF
+Instance.new("UICorner", wU).CornerRadius = UDim.new(0,4)
+
+wTog.MouseButton1Click:Connect(function()
+    snd(clickSnd, 0.5)
+    spdOn = not spdOn
+    wTog.Text = spdOn and "WalkSpeed: ON [" .. wSpd .. "]" or "WalkSpeed: OFF [" .. wSpd .. "]"
+    wTog.BackgroundColor3 = spdOn and Color3.fromRGB(0,120,50) or Color3.fromRGB(20,16,30)
+    wF.Visible = spdOn
+    pcall(function() hum.WalkSpeed = spdOn and wSpd or 16 end)
+end)
+
+wD.MouseButton1Click:Connect(function()
+    snd(clickSnd, 0.5)
+    wSpd = math.max(16, wSpd - 8); wL.Text = tostring(wSpd)
+    wTog.Text = "WalkSpeed: ON [" .. wSpd .. "]"
+    if spdOn then pcall(function() hum.WalkSpeed = wSpd end) end
+end)
+
+wU.MouseButton1Click:Connect(function()
+    snd(clickSnd, 0.5)
+    wSpd = math.min(200, wSpd + 8); wL.Text = tostring(wSpd)
+    wTog.Text = "WalkSpeed: ON [" .. wSpd .. "]"
+    if spdOn then pcall(function() hum.WalkSpeed = wSpd end) end
+end)
+
+task.spawn(function()
+    while task.wait(0.5) do
+        if spdOn then pcall(function() hum.WalkSpeed = wSpd end) end
+    end
+end)
+
+local jTog = btn(pgs[4], "Inf Jump: OFF")
+jTog.MouseButton1Click:Connect(function()
+    snd(clickSnd, 0.5)
+    jmpOn = not jmpOn
+    jTog.Text = jmpOn and "Inf Jump: ON" or "Inf Jump: OFF"
+    jTog.BackgroundColor3 = jmpOn and Color3.fromRGB(0,120,50) or Color3.fromRGB(20,16,30)
+end)
+
+UIS.JumpRequest:Connect(function()
+    if jmpOn then pcall(function() hum:ChangeState(Enum.HumanoidStateType.Jumping) end) end
+end)
+
+lbl(pgs[4], "Phase")
+
+local nTog = btn(pgs[4], "Noclip: OFF")
+
+local function enNC()
+    pcall(function()
+        PHS:RegisterCollisionGroup("KGhost")
+        PHS:CollisionGroupSetCollidable("KGhost", "Default", false)
+    end)
+    pcall(function()
+        for _, p in pairs(char:GetDescendants()) do
+            if p:IsA("BasePart") then p.CollisionGroup = "KGhost" end
+        end
+    end)
+    if ncConn then ncConn:Disconnect() end
+    ncConn = RS.Stepped:Connect(function()
+        if not ncOn then return end
+        pcall(function()
+            for _, p in pairs(char:GetDescendants()) do
+                if p:IsA("BasePart") then p.CanCollide = false end
+            end
+        end)
+    end)
+    pcall(function() hum:SetStateEnabled(Enum.HumanoidStateType.Dead, false) end)
+end
+
+local function disNC()
+    if ncConn then ncConn:Disconnect(); ncConn = nil end
+    pcall(function()
+        for _, p in pairs(char:GetDescendants()) do
+            if p:IsA("BasePart") then p.CanCollide = true; p.CollisionGroup = "Default" end
+        end
+        hum:SetStateEnabled(Enum.HumanoidStateType.Dead, true)
+    end)
+end
+
+nTog.MouseButton1Click:Connect(function()
+    snd(clickSnd, 0.5)
+    ncOn = not ncOn
+    nTog.Text = ncOn and "Noclip: ON" or "Noclip: OFF"
+    nTog.BackgroundColor3 = ncOn and Color3.fromRGB(0,120,50) or Color3.fromRGB(20,16,30)
+    if ncOn then enNC() else disNC() end
+end)
+
+plr.CharacterAdded:Connect(function()
+    task.wait(1)
+    if ncOn then enNC() end
+    if spdOn then pcall(function() hum.WalkSpeed = wSpd end) end
+end)
+
+lbl(pgs[4], "Utility")
+
+local gTog = btn(pgs[4], "Grab Range+: OFF")
+gTog.MouseButton1Click:Connect(function()
+    snd(clickSnd, 0.5)
+    grabOn = not grabOn
+    gTog.Text = grabOn and "Grab Range+: ON" or "Grab Range+: OFF"
+    gTog.BackgroundColor3 = grabOn and Color3.fromRGB(0,120,50) or Color3.fromRGB(20,16,30)
+    if grabOn then
+        for _, d in pairs(workspace:GetDescendants()) do
+            pcall(function()
+                if d:IsA("ProximityPrompt") then
+                    grabOr[d] = {d = d.MaxActivationDistance, h = d.HoldDuration}
+                    d.MaxActivationDistance = 50
+                    d.HoldDuration = 0
+                end
+            end)
+        end
+    else
+        for pr, o in pairs(grabOr) do
+            pcall(function() pr.MaxActivationDistance = o.d; pr.HoldDuration = o.h end)
+        end
+        grabOr = {}
+    end
+end)
+
+-- Nuke Walls
+local nukeOn = false
+local nuked = {}
+local floorW = {"floor","ground","spawn","platform","stage","terrain","grass","carpet","tile","cement","concrete","foundation","pad","land","rug","mat","road","footpath","pavement","baseplate","plot"}
+
+local nukeTog = btn(pgs[4], "Nuke Walls: OFF")
+nukeTog.MouseButton1Click:Connect(function()
+    snd(clickSnd, 0.5)
+    nukeOn = not nukeOn
+    nukeTog.Text = nukeOn and "Nuke Walls: ON" or "Nuke Walls: OFF"
+    nukeTog.BackgroundColor3 = nukeOn and Color3.fromRGB(0,120,50) or Color3.fromRGB(20,16,30)
+
+    if nukeOn then
+        local bases = workspace:FindFirstChild("Bases")
+        if bases then
+            for _, base in pairs(bases:GetChildren()) do
+                pcall(function()
+                    local skin = base:FindFirstChild("CurrentBaseSkin")
+                    if skin then
+                        for _, ch in pairs(skin:GetDescendants()) do
+                            if ch:IsA("BasePart") then
+                                local n = ch.Name:lower()
+                                local isFloor = false
+                                for _, fw in ipairs(floorW) do
+                                    if n:find(fw) then isFloor = true; break end
+                                end
+                                if ch.Size.Y < 1.5 and ch.Size.X > 6 and ch.Size.Z > 6 then isFloor = true end
+                                if not isFloor then
+                                    table.insert(nuked, {p=ch, cf=ch.CFrame, sz=ch.Size, tr=ch.Transparency, cc=ch.CanCollide})
+                                    ch.CanCollide = false
+                                    ch.Transparency = 1
+                                    ch.Size = Vector3.new(0.01,0.01,0.01)
+                                    ch.CFrame = CFrame.new(0,-500,0)
+                                end
+                            end
+                        end
+                    end
+                    for _, desc in pairs(base:GetDescendants()) do
+                        if desc:IsA("BasePart") then
+                            local dn = desc.Name:lower()
+                            if dn:find("stair") or dn:find("step") or dn:find("ramp") or dn:find("ladder") then
+                                table.insert(nuked, {p=desc, cf=desc.CFrame, sz=desc.Size, tr=desc.Transparency, cc=desc.CanCollide})
+                                desc.CanCollide = false
+                                desc.Transparency = 1
+                                desc.Size = Vector3.new(0.01,0.01,0.01)
+                                desc.CFrame = CFrame.new(0,-500,0)
+                            end
+                        end
+                    end
+                    local f2 = base:FindFirstChild("Floor2")
+                    local f3 = base:FindFirstChild("Floor3")
+                    for _, fl in pairs({f2, f3}) do
+                        if fl then
+                            if fl:IsA("BasePart") then
+                                table.insert(nuked, {p=fl, cf=fl.CFrame, sz=fl.Size, tr=fl.Transparency, cc=fl.CanCollide})
+                                fl.CanCollide = false
+                                fl.Transparency = 1
+                                fl.Size = Vector3.new(0.01,0.01,0.01)
+                                fl.CFrame = CFrame.new(0,-500,0)
+                            elseif fl:IsA("Model") or fl:IsA("Folder") then
+                                for _, pt in pairs(fl:GetDescendants()) do
+                                    if pt:IsA("BasePart") then
+                                        table.insert(nuked, {p=pt, cf=pt.CFrame, sz=pt.Size, tr=pt.Transparency, cc=pt.CanCollide})
+                                        pt.CanCollide = false
+                                        pt.Transparency = 1
+                                        pt.Size = Vector3.new(0.01,0.01,0.01)
+                                        pt.CFrame = CFrame.new(0,-500,0)
+                                    end
+                                end
+                            end
+                        end
+                    end
+                end)
+            end
+        end
+    else
+        for _, d in pairs(nuked) do
+            pcall(function() d.p.CFrame = d.cf; d.p.Size = d.sz; d.p.Transparency = d.tr; d.p.CanCollide = d.cc end)
+        end
+        nuked = {}
+    end
+end)
+
+-----------------------------------------
+-- P5: AUTO LOCK
+-----------------------------------------
+local lockOn = false
+
+lbl(pgs[5], "Auto Lock Base")
+lbl(pgs[5], "Yellow button comes to you (ghost)")
+
+local lkTog = btn(pgs[5], "Auto Lock: OFF")
+
+local function doLock()
+    local mb = findMyBase()
+    if not mb then return end
+    pcall(function()
+        local sc = mb:FindFirstChild("Scriptables")
+        if not sc then return end
+        local locks = {}
+        local lb1 = sc:FindFirstChild("LockBase")
+        local lb2 = sc:FindFirstChild("LockBase2")
+        if lb1 then table.insert(locks, lb1) end
+        if lb2 then table.insert(locks, lb2) end
+
+        for _, lk in pairs(locks) do
+            local parts = {}
+            if lk:IsA("BasePart") then
+                table.insert(parts, lk)
+            end
+            for _, d in pairs(lk:GetDescendants()) do
+                if d:IsA("BasePart") then table.insert(parts, d) end
+            end
+
+            local origData = {}
+            for _, pt in pairs(parts) do
+                table.insert(origData, {p=pt, cf=pt.CFrame, tr=pt.Transparency, cc=pt.CanCollide})
+                pt.Transparency = 1
+                pt.CanCollide = false
+                pt.CFrame = hrp.CFrame * CFrame.new(0, 0, -1)
+            end
+
+            task.wait(0.15)
+
+            for _, pt in pairs(parts) do
+                pcall(function()
+                    firetouchinterest(hrp, pt, 0)
+                    task.wait(0.05)
+                    firetouchinterest(hrp, pt, 1)
+                end)
+            end
+
+            for _, d in pairs(lk:GetDescendants()) do
+                pcall(function()
+                    if d:IsA("ProximityPrompt") then fireproximityprompt(d, 0) end
+                    if d:IsA("ClickDetector") then fireclickdetector(d) end
+                end)
+            end
+
+            task.wait(0.1)
+
+            for _, od in pairs(origData) do
+                pcall(function()
+                    od.p.CFrame = od.cf
+                    od.p.Transparency = od.tr
+                    od.p.CanCollide = od.cc
+                end)
+            end
+        end
+    end)
+end
+
+lkTog.MouseButton1Click:Connect(function()
+    snd(clickSnd, 0.5)
+    lockOn = not lockOn
+    lkTog.Text = lockOn and "Auto Lock: ON" or "Auto Lock: OFF"
+    lkTog.BackgroundColor3 = lockOn and Color3.fromRGB(0,120,50) or Color3.fromRGB(20,16,30)
+    if lockOn then
+        task.spawn(function()
+            while lockOn do
+                doLock()
+                task.wait(1.5)
+            end
+        end)
+    end
+end)
+
+-----------------------------------------
+-- P6: CREDIT
+-----------------------------------------
+lbl(pgs[6], "")
+
+local crT = Instance.new("TextLabel")
+crT.Size = UDim2.new(1,0,0,28)
+crT.BackgroundColor3 = Color3.fromRGB(180,25,50)
+crT.Text = "STEAL A FNAF"
+crT.TextColor3 = Color3.new(1,1,1)
+crT.TextSize = 12
+crT.Font = Enum.Font.GothamBlack
+crT.Parent = pgs[6]
+Instance.new("UICorner", crT).CornerRadius = UDim.new(0,4)
+
+local crB = Instance.new("TextLabel")
+crB.Size = UDim2.new(1,0,0,18)
+crB.BackgroundTransparency = 1
+crB.Text = "Made by gl7xss_ (Discord)"
+crB.TextColor3 = Color3.fromRGB(255,200,100)
+crB.TextSize = 10
+crB.Font = Enum.Font.GothamBold
+crB.Parent = pgs[6]
+
+local crR = Instance.new("TextLabel")
+crR.Size = UDim2.new(1,0,0,36)
+crR.BackgroundColor3 = Color3.fromRGB(35,28,8)
+crR.Text = "Script Showcases\nRewarded 500 Robux!"
+crR.TextColor3 = Color3.fromRGB(255,215,0)
+crR.TextSize = 10
+crR.Font = Enum.Font.GothamBlack
+crR.Parent = pgs[6]
+Instance.new("UICorner", crR).CornerRadius = UDim.new(0,4)
+local crS = Instance.new("UIStroke")
+crS.Thickness = 2
+crS.Color = Color3.fromRGB(255,180,0)
+crS.Parent = crR
+
+local crV = Instance.new("TextLabel")
+crV.Size = UDim2.new(1,0,0,14)
+crV.BackgroundTransparency = 1
+crV.Text = "Kirascriptz v3.0"
+crV.TextColor3 = Color3.fromRGB(80,80,80)
+crV.TextSize = 8
+crV.Font = Enum.Font.Gotham
+crV.Parent = pgs[6]
+
+-----------------------------------------
+-- P7: REPORT
+-----------------------------------------
+local rpBg = Instance.new("Frame")
+rpBg.Size = UDim2.new(1,0,0,70)
+rpBg.BackgroundColor3 = Color3.fromRGB(35,8,8)
+rpBg.Parent = pgs[7]
+Instance.new("UICorner", rpBg).CornerRadius = UDim.new(0,5)
+local rpS = Instance.new("UIStroke")
+rpS.Thickness = 2
+rpS.Color = Color3.fromRGB(200,30,30)
+rpS.Parent = rpBg
+
+local rpT = Instance.new("TextLabel")
+rpT.Size = UDim2.new(1,-8,0,18)
+rpT.Position = UDim2.new(0,4,0,6)
+rpT.BackgroundTransparency = 1
+rpT.Text = "REPORT BUGS"
+rpT.TextColor3 = Color3.fromRGB(255,60,60)
+rpT.TextSize = 11
+rpT.Font = Enum.Font.GothamBlack
+rpT.TextXAlignment = Enum.TextXAlignment.Left
+rpT.Parent = rpBg
+
+local rpD = Instance.new("TextLabel")
+rpD.Size = UDim2.new(1,-8,0,14)
+rpD.Position = UDim2.new(0,4,0,24)
+rpD.BackgroundTransparency = 1
+rpD.Text = "Report bugs and give new ideas!"
+rpD.TextColor3 = Color3.fromRGB(200,140,140)
+rpD.TextSize = 8
+rpD.Font = Enum.Font.Gotham
+rpD.TextXAlignment = Enum.TextXAlignment.Left
+rpD.Parent = rpBg
+
+local rpDc = Instance.new("TextLabel")
+rpDc.Size = UDim2.new(1,-8,0,20)
+rpDc.Position = UDim2.new(0,4,0,42)
+rpDc.BackgroundColor3 = Color3.fromRGB(88,101,242)
+rpDc.Text = "Discord: gl7xss_"
+rpDc.TextColor3 = Color3.new(1,1,1)
+rpDc.TextSize = 9
+rpDc.Font = Enum.Font.GothamBold
+rpDc.Parent = rpBg
+Instance.new("UICorner", rpDc).CornerRadius = UDim.new(0,3)
+
+-----------------------------------------
+-- P8: SETTINGS
+-----------------------------------------
+lbl(pgs[8], "Config")
+
+local svBtn = btn(pgs[8], "Save Config")
+svBtn.MouseButton1Click:Connect(function()
+    snd(clickSnd, 0.5)
+    pcall(function()
+        if writefile then
+            local d = game:GetService("HttpService"):JSONEncode({
+                stealOn=stealOn, stealSpd=stealSpd, espOn=espOn, boxOn=boxOn,
+                tracOn=tracOn, chamOn=chamOn, colIdx=colIdx, spdOn=spdOn,
+                wSpd=wSpd, ncOn=ncOn, jmpOn=jmpOn, grabOn=grabOn, lockOn=lockOn
+            })
+            writefile("KiraConfig.json", d)
+        end
+    end)
+    svBtn.Text = "Saved!"
+    svBtn.BackgroundColor3 = Color3.fromRGB(0,120,50)
+    task.delay(1, function() svBtn.Text = "Save Config"; svBtn.BackgroundColor3 = Color3.fromRGB(20,16,30) end)
+end)
+
+local ldBtn = btn(pgs[8], "Load Config")
+ldBtn.MouseButton1Click:Connect(function()
+    snd(clickSnd, 0.5)
+    pcall(function()
+        if readfile and isfile and isfile("KiraConfig.json") then
+            local d = game:GetService("HttpService"):JSONDecode(readfile("KiraConfig.json"))
+            if d.stealSpd then stealSpd = d.stealSpd; spL.Text = tostring(stealSpd) end
+            if d.wSpd then wSpd = d.wSpd; wL.Text = tostring(wSpd) end
+            if d.colIdx then colIdx = d.colIdx end
+        end
+    end)
+    ldBtn.Text = "Loaded!"
+    ldBtn.BackgroundColor3 = Color3.fromRGB(0,120,50)
+    task.delay(1, function() ldBtn.Text = "Load Config"; ldBtn.BackgroundColor3 = Color3.fromRGB(20,16,30) end)
+end)
+
+local dlBtn = btn(pgs[8], "Delete Config")
+dlBtn.MouseButton1Click:Connect(function()
+    snd(clickSnd, 0.5)
+    pcall(function() if delfile and isfile and isfile("KiraConfig.json") then delfile("KiraConfig.json") end end)
+    dlBtn.Text = "Deleted!"
+    dlBtn.BackgroundColor3 = Color3.fromRGB(180,25,25)
+    task.delay(1, function() dlBtn.Text = "Delete Config"; dlBtn.BackgroundColor3 = Color3.fromRGB(20,16,30) end)
+end)
+
+local owBtn = btn(pgs[8], "Overwrite Config")
+owBtn.MouseButton1Click:Connect(function()
+    snd(clickSnd, 0.5)
+    pcall(function()
+        if writefile then
+            local d = game:GetService("HttpService"):JSONEncode({
+                stealOn=stealOn, stealSpd=stealSpd, espOn=espOn, boxOn=boxOn,
+                tracOn=tracOn, chamOn=chamOn, colIdx=colIdx, spdOn=spdOn,
+                wSpd=wSpd, ncOn=ncOn, jmpOn=jmpOn, grabOn=grabOn, lockOn=lockOn
+            })
+            writefile("KiraConfig.json", d)
+        end
+    end)
+    owBtn.Text = "Overwritten!"
+    owBtn.BackgroundColor3 = Color3.fromRGB(160,110,0)
+    task.delay(1, function() owBtn.Text = "Overwrite Config"; owBtn.BackgroundColor3 = Color3.fromRGB(20,16,30) end)
+end)
+
+-----------------------------------------
+-- STEAL BUTTON (separate, rainbow)
+-----------------------------------------
+local sGui = Instance.new("ScreenGui")
+sGui.Name = "KSteal"
+sGui.ResetOnSpawn = false
+sGui.DisplayOrder = 10001
+pcall(function() if gethui then sGui.Parent = gethui() return end end)
+sGui.Parent = game:GetService("CoreGui")
+
+local sOut = Instance.new("Frame")
+sOut.Size = UDim2.new(0,56,0,56)
+sOut.Position = UDim2.new(0,10,0.5,-28)
+sOut.BackgroundTransparency = 1
+sOut.Parent = sGui
+
+local sRing = Instance.new("Frame")
+sRing.Size = UDim2.new(1,8,1,8)
+sRing.Position = UDim2.new(0,-4,0,-4)
+sRing.BackgroundTransparency = 1
+sRing.Parent = sOut
+Instance.new("UICorner", sRing).CornerRadius = UDim.new(1,0)
+local sRS = Instance.new("UIStroke")
+sRS.Thickness = 3
+sRS.Parent = sRing
+
+local sBtn = Instance.new("TextButton")
+sBtn.Size = UDim2.new(1,-8,1,-8)
+sBtn.Position = UDim2.new(0,4,0,4)
+sBtn.Text = "STEAL"
+sBtn.TextColor3 = Color3.new(1,1,1)
+sBtn.TextSize = 9
+sBtn.Font = Enum.Font.GothamBlack
+sBtn.AutoButtonColor = false
+sBtn.Parent = sOut
+Instance.new("UICorner", sBtn).CornerRadius = UDim.new(1,0)
+
+local sGrad = Instance.new("UIGradient")
+sGrad.Color = ColorSequence.new({
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(0,170,60)),
+    ColorSequenceKeypoint.new(0.5, Color3.fromRGB(0,150,130)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(0,90,190))
+})
+sGrad.Parent = sBtn
+
+task.spawn(function()
+    local h = 0
+    while task.wait(0.02) do
+        h = (h + 0.008) % 1
+        sRS.Color = Color3.fromHSV(h, 1, 1)
+    end
+end)
+
+-- Steal drag
+do
+    sOut.InputBegan:Connect(function(i)
+        if i.UserInputType == Enum.UserInputType.Touch or i.UserInputType == Enum.UserInputType.MouseButton1 then
+            local ds = i.Position
+            local sp = sOut.Position
+            local mv = false
+            local mc, ec
+            mc = UIS.InputChanged:Connect(function(inp)
+                if inp.UserInputType == Enum.UserInputType.Touch or inp.UserInputType == Enum.UserInputType.MouseMovement then
+                    local d = inp.Position - ds
+                    if d.Magnitude > 10 then
+                        mv = true
+                        sOut.Position = UDim2.new(sp.X.Scale, sp.X.Offset + d.X, sp.Y.Scale, sp.Y.Offset + d.Y)
+                    end
+                end
+            end)
+            ec = UIS.InputEnded:Connect(function(inp)
+                if inp == i then mc:Disconnect(); ec:Disconnect() end
+            end)
+        end
+    end)
+end
+
+-- STEAL CLICK
+local stealing = false
+
+local function equipTool()
+    pcall(function()
+        local bp = plr.Backpack
+        local ch = plr.Character
+        if not ch then return end
+        for _, t in pairs(ch:GetChildren()) do
+            if t:IsA("Tool") then return end
+        end
+        for _, t in pairs(bp:GetChildren()) do
+            if t:IsA("Tool") then
+                t.Parent = ch
+                return
+            end
+        end
+    end)
+end
+
+sBtn.MouseButton1Click:Connect(function()
+    if stealing then return end
+    if not stealOn then
+        sBtn.Text = "OFF"
+        sBtn.TextColor3 = Color3.fromRGB(255,80,80)
+        task.delay(0.8, function() sBtn.Text = "STEAL"; sBtn.TextColor3 = Color3.new(1,1,1) end)
+        return
+    end
+
+    stealing = true
+    snd(clickSnd, 0.5)
+
+    sBtn.Text = "..."
+    sBtn.TextColor3 = Color3.fromRGB(255,220,50)
+
+    task.wait(0.15)
+
+    local mb = findMyBase()
+    local target = nil
+
+    if mb then
+        pcall(function()
+            local sc = mb:FindFirstChild("Scriptables")
+            if sc then
+                local slots = sc:FindFirstChild("Slots")
+                if slots then
+                    local s1 = slots:FindFirstChild("Slot1")
+                    if s1 then target = s1:FindFirstChildWhichIsA("BasePart", true) end
+                end
+                if not target then target = sc:FindFirstChildWhichIsA("BasePart", true) end
+            end
+            if not target then target = mb:FindFirstChildWhichIsA("BasePart", true) end
+        end)
+    end
+
+    if not target then
+        sBtn.Text = "NONE"
+        sBtn.TextColor3 = Color3.fromRGB(150,150,150)
+        task.wait(0.8)
+        sBtn.Text = "STEAL"
+        sBtn.TextColor3 = Color3.new(1,1,1)
+        stealing = false
+        return
+    end
+
+    local basePos = target.Position + Vector3.new(0, 3, 0)
+    local myPos = hrp.Position
+
+    equipTool()
+    task.wait(0.05)
+
+    sBtn.Text = "GO"
+    sBtn.TextColor3 = Color3.fromRGB(0,255,120)
+
+    -- PHASE 1: Drop underground
+    hrp.CFrame = CFrame.new(myPos.X, myPos.Y - 10, myPos.Z)
+    equipTool()
+    task.wait(0.08)
+
+    -- PHASE 2: Move underground to base
+    hrp.CFrame = CFrame.new(basePos.X, myPos.Y - 10, basePos.Z)
+    equipTool()
+    task.wait(0.08)
+
+    -- PHASE 3: Surface at base
+    hrp.CFrame = CFrame.new(basePos.X, basePos.Y, basePos.Z)
+    equipTool()
+
+    sBtn.Text = "DONE"
+    sBtn.TextColor3 = Color3.fromRGB(0,255,100)
+    snd(doneSnd, 0.5)
+    task.wait(0.8)
+
+    sBtn.Text = "STEAL"
+    sBtn.TextColor3 = Color3.new(1,1,1)
+    stealing = false
+end)
+
+print("[STEAL A FNAF - Kirascriptz v3.0] Loaded")
